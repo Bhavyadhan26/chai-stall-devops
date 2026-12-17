@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chai Stall | Order for pickup</title>
+<style>
+body{background:#fff7e4;color:#243f33;margin:4vh auto;padding:0 5%;max-width:820px;font:17px system-ui}
+h1{font: bold 56px Georgia;margin:8px 0}small{letter-spacing:3px;color:#96401d;font-weight:bold}
+form{display:flex;align-items:center;gap:14px;border-top:1px solid #cbb998;padding:14px 0;flex-wrap:wrap}
+strong{flex:1;min-width:140px;font: bold 22px Georgia}
+input,button{font:inherit;padding:8px;border:1px solid #ccc;border-radius:6px}
+button{background:#254d3d;color:white;cursor:pointer;padding:9px 18px}
+aside{background:#f8dfab;padding:15px;margin:16px 0;border-left:5px solid #aa481d}
+</style>
+<small>FRESHLY BREWED &nbsp; / &nbsp; PICKUP</small>
+<h1>Chai Stall</h1>
+{% if order %}<aside>Order #{{order[0]}} confirmed &middot; {{order[2]}} &times; {{order[1]}} &middot; &#8377;{{order[3]}}</aside>{% endif %}
+{% for name, price in menu %}
+<form method="post" action="/order">
+<strong>{{name}}</strong><span>&#8377;{{price}}</span>
+<label>Qty <input type="number" name="qty" min="1" max="20" required value="1"></label>
+<button name="item" value="{{name}}">Order</button></form>
+{% endfor %}
+</html>
