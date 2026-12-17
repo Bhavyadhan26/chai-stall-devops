@@ -2,7 +2,7 @@ from flask import Flask, abort, redirect, render_template, request
 import psycopg
 
 app = Flask(__name__)
-MENU = [("Masala Chai", 25), ("Ginger Chai", 20), ("Bun Maska", 35)]
+MENU = [("Masala Chai", 25), ("Ginger Chai", 20), ("Bun Maska", 35), ("Cardamom Chai", 30)]
 
 with psycopg.connect() as db:
     db.execute("CREATE TABLE IF NOT EXISTS menu(name text PRIMARY KEY, price int NOT NULL)")
@@ -34,3 +34,4 @@ def place_order():
         if not row:
             abort(400)
     return redirect(f"/?order={row[0]}", code=303)
+
